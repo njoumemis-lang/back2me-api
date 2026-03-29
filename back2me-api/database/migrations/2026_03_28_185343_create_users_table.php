@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('claims', function (Blueprint $table) {
-            $table->string('proof_file_url')->nullable()->after('message');
-            $table->string('proof_link')->nullable()->after('proof_file_url');
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
         });
     }
 
@@ -22,8 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('claims', function (Blueprint $table) {
-            $table->dropColumn(['proof_file_url', 'proof_link']);
-        });
+        Schema::dropIfExists('users');
     }
 };

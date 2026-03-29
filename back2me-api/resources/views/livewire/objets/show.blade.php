@@ -91,6 +91,17 @@
                     @if($objet->status !== 'returned')
                         <button class="action-btn-item success" wire:click="markReturned">📋 Consulter objets réclamés</button>
                     @endif
+                   @if($objet->status === 'found')
+    <button class="action-btn-item" 
+            style="background:#fff7ed;color:#c2410c;"
+            wire:click="markUnclaimed"
+            wire:confirm="Marquer cet objet comme non réclamé ?">
+        ⏳ Déclarer non réclamé
+    </button>
+@endif
+<a class="action-btn-item primary" style="text-decoration:none;" 
+   href="{{ route('objets.edit', $objet->id) }}">✏️ Modifier l'objet</a>
+
                     <button class="action-btn-item danger" wire:click="delete" wire:confirm="Êtes-vous sûr de vouloir supprimer cet objet ?">🗑 Supprimer l'objet</button>
                 </div>
             </div>

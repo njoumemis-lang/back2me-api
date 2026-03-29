@@ -70,7 +70,13 @@ class Show extends Component
         return redirect()->route('claims.pending', ['objet_id' => $this->objet->id])
             ->with('success', 'Consultez d\'abord le dossier de réclamation avant de valider "objet rendu".');
     }
-
+    public function markUnclaimed()
+    {
+       $this->authorize('update', $this->objet);
+       $this->objet->update(['status' => 'unclaimed']);
+       session()->flash('success', 'Objet marqué comme non réclamé.');
+       $this->objet->refresh();
+    }
     public function delete()
     {
         $this->authorize('delete', $this->objet);

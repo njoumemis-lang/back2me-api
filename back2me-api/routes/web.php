@@ -12,6 +12,7 @@ use App\Livewire\Claims\Pending as ClaimsPending;
 use App\Livewire\Users\Index as UsersIndex;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Livewire\Objets\Edit as ObjetEdit;
 
 Route::get('/', function () {
     return auth()->check() ? redirect('/dashboard') : redirect('/login');
@@ -30,9 +31,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
     Route::get('/objets', ObjetsIndex::class)->name('objets.index');
     Route::get('/objets/{objet}', ObjetShow::class)->name('objets.show');
+    Route::get('/objets/{objet}/edit', ObjetEdit::class)->name('objets.edit');
     Route::get('/notifications', NotificationsIndex::class)->name('notifications.index');
     Route::get('/claims/pending', ClaimsPending::class)->name('claims.pending')->middleware('can:viewPending,App\Models\Claim');
     Route::get('/claims/{claim}', ClaimShow::class)->name('claims.show')->middleware('can:view,claim');
     Route::get('/commissions', CommissionsIndex::class)->name('commissions.index')->middleware('admin');
     Route::get('/users', UsersIndex::class)->name('users.index')->middleware('can:viewAny,App\Models\User');
+
 });
